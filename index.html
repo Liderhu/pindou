@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼豆图纸生成器 - MARD拼豆</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>拼豆图纸生成器</h1>
+        <p class="subtitle">上传图片，自动生成 MARD拼豆 图纸</p>
+    </header>
+
+    <main>
+        <!-- 上传和设置区 -->
+        <section class="controls-section">
+            <div class="upload-area">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📷</div>
+                    <p>点击或拖拽图片到此处上传</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+                <div class="preview-area" id="previewArea" style="display:none;">
+                    <img id="previewImg" alt="预览">
+                    <button class="btn btn-sm" id="clearBtn">重新选择</button>
+                </div>
+            </div>
+
+            <div class="settings-area">
+                <h2>图纸设置</h2>
+
+                <div class="setting-group">
+                    <label>图纸尺寸</label>
+                    <div class="size-presets">
+                        <button class="preset-btn" data-w="15" data-h="15">15×15</button>
+                        <button class="preset-btn active" data-w="29" data-h="29">29×29</button>
+                        <button class="preset-btn" data-w="58" data-h="29">58×29</button>
+                        <button class="preset-btn" data-w="58" data-h="58">58×58</button>
+                        <button class="preset-btn" data-w="116" data-h="58">116×58</button>
+                        <button class="preset-btn" data-w="116" data-h="116">116×116</button>
+                    </div>
+                    <div class="custom-size">
+                        <label>自定义：</label>
+                        <input type="number" id="customWidth" min="5" max="300" value="29" placeholder="宽">
+                        <span>×</span>
+                        <input type="number" id="customHeight" min="5" max="300" value="29" placeholder="高">
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="whiteBg" checked>
+                        透明区域用白色填充
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="showCode">
+                        在格子上显示色号
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" id="generateBtn" disabled>生成图纸</button>
+            </div>
+        </section>
+
+        <!-- 图纸显示区 -->
+        <section class="pattern-section" id="patternSection" style="display:none;">
+            <div class="pattern-header">
+                <h2>拼豆图纸</h2>
+                <div class="export-buttons">
+                    <button class="btn" id="exportPng">导出 PNG</button>
+                    <button class="btn" id="exportCsv">导出购物清单 (CSV)</button>
+                    <button class="btn" id="exportJson">导出 JSON</button>
+                    <button class="btn" id="printBtn">打印</button>
+                </div>
+            </div>
+
+            <div class="pattern-container" id="patternContainer">
+                <canvas id="patternCanvas"></canvas>
+            </div>
+
+            <div class="zoom-controls">
+                <button class="btn btn-sm" id="zoomIn">+</button>
+                <span id="zoomLevel">100%</span>
+                <button class="btn btn-sm" id="zoomOut">-</button>
+                <button class="btn btn-sm" id="zoomFit">适应窗口</button>
+            </div>
+        </section>
+
+        <!-- 色号图例 -->
+        <section class="legend-section" id="legendSection" style="display:none;">
+            <div class="legend-header">
+                <h2>色号用量表</h2>
+                <div class="legend-summary" id="legendSummary"></div>
+            </div>
+
+            <div class="legend-controls">
+                <input type="text" id="legendSearch" placeholder="搜索色号或颜色名称...">
+                <select id="legendSort">
+                    <option value="count-desc">按数量降序</option>
+                    <option value="count-asc">按数量升序</option>
+                    <option value="code-asc">按色号升序</option>
+                    <option value="hue">按色相排序</option>
+                </select>
+            </div>
+
+            <div class="legend-table-wrap">
+                <table class="legend-table" id="legendTable">
+                    <thead>
+                        <tr>
+                            <th>色块</th>
+                            <th>色号</th>
+                            <th>颜色名称</th>
+                            <th>HEX</th>
+                            <th>数量</th>
+                            <th>占比</th>
+                        </tr>
+                    </thead>
+                    <tbody id="legendBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>拼豆图纸生成器 - 使用 MARD拼豆色卡</p>
+    </footer>
+
+    <!-- JS 模块 -->
+    <script src="js/color-table.js"></script>
+    <script src="js/color-matcher.js"></script>
+    <script src="js/image-processor.js"></script>
+    <script src="js/grid-renderer.js"></script>
+    <script src="js/legend.js"></script>
+    <script src="js/exporter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
